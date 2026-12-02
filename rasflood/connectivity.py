@@ -4,7 +4,7 @@ import rasterio
 from scipy import ndimage
 
 
-def connectivity(depth_path, channel_path, threshold=0.3, touch=True):
+def connectivity(depth_path, channel_path, threshold=0.3, touch=False):
     """Connected and isolated water in a depth raster.
 
     channel_path: raster on the same grid, channel == 1 (e.g. the JRC mask used for the channel cut).

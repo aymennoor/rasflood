@@ -3,7 +3,7 @@
 Commands
   discharge  TABLE OBSERVED.csv              score a RAS Mapper reference-line table
   extent     DEPTH.tif WATER.tif [--domain shp] [--clear-band 2]
-  connect    DEPTH.tif CHANNEL.tif [--overlap]
+ res = connectivity.connectivity(args.depth, args.channel, touch=args.touch)
   exposure   ZONE.shp POP.tif DEPTH.tif [DEPTH.tif ...] [--crs EPSG:32643]
   hdf-inspect PLAN.hdf [--contains word]
   batch      CONFIG.yaml                      score every run in a config and write one CSV
@@ -56,7 +56,7 @@ def main(argv=None):
     a = sub.add_parser("discharge"); a.add_argument("table"); a.add_argument("observed")
     a = sub.add_parser("extent"); a.add_argument("depth"); a.add_argument("water")
     a.add_argument("--domain"); a.add_argument("--clear-band", type=int); a.add_argument("--threshold", type=float, default=0.3)
-    a = sub.add_parser("connect"); a.add_argument("depth"); a.add_argument("channel"); a.add_argument("--overlap", action="store_true")
+    a = sub.add_parser("connect"); a.add_argument("depth"); a.add_argument("channel"); a.add_argument("--touch", action="store_true")
     a = sub.add_parser("exposure"); a.add_argument("zone"); a.add_argument("pop"); a.add_argument("depth", nargs="+")
     a.add_argument("--crs", default="EPSG:32643")
     a = sub.add_parser("hdf-inspect"); a.add_argument("plan"); a.add_argument("--contains")
@@ -68,7 +68,7 @@ def main(argv=None):
     elif args.cmd == "extent":
         res = extent.f_index(args.depth, args.water, args.domain, args.threshold, clear_band=args.clear_band)
     elif args.cmd == "connect":
-        res = connectivity.connectivity(args.depth, args.channel, touch=not args.overlap)
+        res = connectivity.connectivity(args.depth, args.channel, touch=args.touch)
     elif args.cmd == "exposure":
         res = exposure.people_exposed(args.zone, args.pop, args.depth, args.crs)
     elif args.cmd == "hdf-inspect":
