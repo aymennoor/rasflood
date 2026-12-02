@@ -1,0 +1,7 @@
+numpy
+scipy
+rasterio
+pyproj
+pyshp
+h5py
+pyyaml

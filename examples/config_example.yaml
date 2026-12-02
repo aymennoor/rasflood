@@ -1,0 +1,27 @@
+# Example: score several HEC-RAS runs in one go.  python -m rasflood batch examples/config_example.yaml
+# Paths are relative to where you run the command. Use forward slashes on Windows too (D:/HECRAS/...).
+observed_discharge: examples/observed_nowshera.csv   # columns: datetime, flow
+domain: data/model_domain_utm.shp                    # only pixels inside are scored
+channel: data/ChannelMask_UTM43N_30m.tif             # for the connectivity split (channel == 1)
+threshold: 0.3                                       # wet if depth > 0.3 m
+output: scores.csv
+
+satellite_dates:                                     # water == 1 in band 1; clear (cloud-free) == 1 in clear_band
+  28Aug: {water: data/optical_water_S2_20220828.tif, clear_band: 2}
+  29Aug: {water: data/optical_water_LS_20220829.tif, clear_band: 2}
+  31Aug: {water: data/optical_water_S2_20220831.tif, clear_band: 2}
+  02Sep: {water: data/optical_water_S2_20220902.tif, clear_band: 2}
+  05Sep: {water: data/water_20220905_S1_orbit173.tif}   # radar: no cloud band
+
+runs:
+  - name: FABDEM_adopted
+    discharge_table: exports/FAB_refline.txt         # table copied from RAS Mapper (reference line)
+    # plan_hdf: D:/HECRAS/Nowshera.p09.hdf            # or read the flow straight from the plan HDF
+    # reference_line: Hakim Abad
+    depth:
+      29Aug: exports/Depth_29AUG2022_10_00_00.FABDEM.tif
+    connectivity_depth: exports/Depth_05SEP2022_06_00_00.FABDEM.tif
+  - name: GLO30_adopted
+    discharge_table: exports/GLO_refline.txt
+    depth:
+      29Aug: exports/Depth_29AUG2022_10_00_00.GLO30.tif
